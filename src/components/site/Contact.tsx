@@ -10,27 +10,33 @@ export function Contact() {
       ? profile.phone.trim()
       : profile.phone != null
         ? String(profile.phone)
-        : "+63 900 000 0000";
+        : "+63 950 355 4087";
   const normalizedPhone = rawPhone.replace(/[^\d+]/g, "");
   const telHref = `tel:${normalizedPhone}`;
   const smsHref = `sms:${normalizedPhone}`;
-  const mailHref = `mailto:${profile.email}`;
+
+  const cleanEmail = profile.email.trim();
+  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    cleanEmail
+  )}`;
 
   return (
     <Section id="contact" title="Get in Touch">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {/* Email Container -> Opens default Mail app */}
+        {/* Email Container -> Opens Gmail compose directly in browser */}
         <a
-          href={mailHref}
+          href={gmailHref}
+          target="_blank"
+          rel="noopener noreferrer"
           className="flex items-center gap-4 rounded-xl border border-primary/20 bg-card p-5 transition hover:border-primary/60"
         >
           <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary">
             <Mail className="size-5 text-primary" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs text-foreground/60">Email </p>
+            <p className="text-xs text-foreground/60">Email</p>
             <span className="break-all text-sm font-medium text-foreground/90 sm:text-base">
-              {profile.email}
+              {cleanEmail}
             </span>
           </div>
         </a>
@@ -54,12 +60,12 @@ export function Contact() {
               href={telHref}
               className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-3 py-1.5 text-xs font-medium text-primary transition hover:bg-secondary/80"
             >
-              <Phone className="size-3.5 hover:border-amber-50 " />
+              <Phone className="size-3.5" />
               Call
             </a>
             <a
               href={smsHref}
-              className="inline-flex items-center gap-1.5 rounded-md  border-primary/25 bg-secondary  px-3 py-1.5 text-xs font-medium text-foreground/85 transition hover:border-primary/50 hover:text-foreground"
+              className="inline-flex items-center gap-1.5 rounded-md border-primary/25 bg-secondary px-3 py-1.5 text-xs font-medium text-foreground/85 transition hover:border-primary/50 hover:text-foreground"
             >
               <MessageSquare className="size-3.5 text-primary" />
               SMS

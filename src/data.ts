@@ -18,7 +18,7 @@ export const profile = {
   intro:
     "I am a Frontend and Junior Web Developer—and an Information Technology student at STI College Legazpi—with hands-on experience building responsive user interfaces and collaborative web applications. My core frontend stack includes HTML, CSS, JavaScript, TypeScript, React, Next.js, and Tailwind CSS, along with UI testing, bug debugging, and Git workflows. Alongside frontend development, I bring a practical foundation in IT troubleshooting, networking fundamentals, and system administration, helping me understand how web interfaces connect with real-world systems as I grow my career.",
   email: "nadineporte@gmail.com",
-  phone: "+63 900 000 0000",
+  phone: "+63 950 355 4087",
   linkedin: "https://linkedin.com/in/mary-bernadine-portem-b5a508406",
   github: "https://github.com/mikaniko",
 };
